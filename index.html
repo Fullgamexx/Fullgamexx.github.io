@@ -109,7 +109,7 @@
     }
 
     .brand-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 900;
       letter-spacing: 0.12em;
       background: linear-gradient(135deg, #38bdf8, #a78bfa, #f472b6);
@@ -138,15 +138,15 @@
     .scores {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .score-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 5px 11px;
-      min-width: 74px;
+      padding: 5px 10px;
+      min-width: 70px;
       text-align: center;
       backdrop-filter: blur(8px);
     }
@@ -160,26 +160,26 @@
     }
 
     .score-val {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
 
     .icon-btns {
       display: flex;
-      gap: 6px;
+      gap: 5px;
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       display: grid;
       place-items: center;
-      font-size: 1rem;
+      font-size: 0.98rem;
       cursor: pointer;
       transition: transform 0.12s ease, border-color 0.2s ease;
     }
@@ -247,7 +247,8 @@
       border-radius: 18px;
       padding: 7px;
       box-shadow: var(--shadow);
-      width: min(92vw, 430px, 50dvh);
+      width: min(92vw, 420px, calc(100dvh - 300px));
+      min-width: 240px;
       aspect-ratio: 1 / 1;
       display: grid;
       grid-template-columns: repeat(9, 1fr);
@@ -280,12 +281,13 @@
     }
 
     .cell.clearing {
-      animation: popClear 0.28s ease forwards;
+      animation: popClear 0.27s ease forwards;
+      pointer-events: none;
     }
 
     @keyframes popClear {
       0% { transform: scale(1); opacity: 1; }
-      45% { transform: scale(1.16); filter: brightness(1.5); }
+      40% { transform: scale(1.16); filter: brightness(1.45); opacity: 1; }
       100% { transform: scale(0.2); opacity: 0; }
     }
 
@@ -331,7 +333,8 @@
       inset: 0;
       display: grid;
       place-items: center;
-      font-size: 0.75em;
+      font-size: 0.7em;
+      line-height: 1;
       color: #fffbeb;
       text-shadow: 0 0 6px rgba(251, 191, 36, 0.95);
       z-index: 2;
@@ -355,7 +358,7 @@
       border: 1.5px solid var(--border);
       border-radius: 14px;
       padding: 7px 10px;
-      min-height: 68px;
+      min-height: 66px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -366,7 +369,7 @@
 
     .tool-box.drop-ready {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
       transform: scale(1.02);
     }
 
@@ -405,7 +408,7 @@
 
     .stash-preview {
       width: 56px;
-      height: 52px;
+      height: 50px;
       border-radius: 10px;
       background: rgba(148, 163, 184, 0.08);
       border: 1px dashed var(--border);
@@ -413,6 +416,7 @@
       place-items: center;
       cursor: grab;
       flex-shrink: 0;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
     }
 
     .rotate-btn {
@@ -458,16 +462,16 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 8px 6px;
+      padding: 7px 6px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      min-height: 106px;
+      min-height: 102px;
       align-items: center;
     }
 
     .tray-slot {
-      height: 90px;
+      height: 86px;
       border-radius: 12px;
       display: grid;
       place-items: center;
@@ -476,13 +480,16 @@
       transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .tray-slot.rotate-target {
-      background: rgba(251, 191, 36, 0.12);
+    .tray-slot.rotate-target,
+    .stash-preview.rotate-target {
+      background: rgba(251, 191, 36, 0.14);
       box-shadow: inset 0 0 0 1.5px var(--gold);
+      border-color: var(--gold);
       cursor: pointer;
     }
 
-    .tray-slot.shake {
+    .tray-slot.shake,
+    .stash-preview.shake {
       animation: shake 0.28s ease;
     }
 
@@ -552,7 +559,7 @@
       100% { opacity: 0; transform: translate(-50%, -155%) scale(0.95); }
     }
 
-    /* Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -582,7 +589,7 @@
 
     .modal-title {
       margin: 0 0 6px;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 900;
       letter-spacing: 0.06em;
     }
@@ -611,7 +618,13 @@
       margin-top: 2px;
     }
 
-    .btn-primary, .btn-revive {
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-primary, .btn-revive, .btn-secondary {
       width: 100%;
       border: none;
       border-radius: 14px;
@@ -620,11 +633,10 @@
       font-weight: 800;
       letter-spacing: 0.04em;
       cursor: pointer;
-      margin-bottom: 10px;
       transition: transform 0.12s ease;
     }
 
-    .btn-primary:active, .btn-revive:active {
+    .btn-primary:active, .btn-revive:active, .btn-secondary:active {
       transform: scale(0.97);
     }
 
@@ -632,12 +644,17 @@
       background: linear-gradient(135deg, #f59e0b, #ec4899);
       color: #ffffff;
       box-shadow: 0 8px 20px rgba(245, 158, 11, 0.32);
+      margin-bottom: 10px;
     }
 
     .btn-primary {
       background: linear-gradient(135deg, #38bdf8, #6366f1);
       color: #ffffff;
-      margin-bottom: 0;
+    }
+
+    .btn-secondary {
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text);
     }
 
     .btn-revive.hidden {
@@ -714,6 +731,7 @@
     </footer>
   </div>
 
+  <!-- Game Over Modal -->
   <div class="modal-backdrop" id="gameOverModal">
     <div class="modal-card">
       <h2 class="modal-title">NO MOVES LEFT</h2>
@@ -730,6 +748,18 @@
       </div>
       <button class="btn-revive" id="reviveBtn" type="button">✦ PRISM REVIVE (CLEAR CENTER)</button>
       <button class="btn-primary" id="playAgainBtn" type="button">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirm Modal (avoids browser URL alert inside TWA) -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-card">
+      <h2 class="modal-title">NEW RUN?</h2>
+      <p class="modal-sub">Your current board progress will be cleared. Your best score stays saved.</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelResetBtn" type="button">CANCEL</button>
+        <button class="btn-primary" id="confirmResetBtn" type="button">RESTART</button>
+      </div>
     </div>
   </div>
 
@@ -921,10 +951,13 @@
       const dragLayer = document.getElementById("dragLayer");
       const popupLayer = document.getElementById("popupLayer");
       const modalEl = document.getElementById("gameOverModal");
+      const resetModalEl = document.getElementById("resetModal");
       const finalScoreEl = document.getElementById("finalScore");
       const finalBestEl = document.getElementById("finalBest");
       const reviveBtnEl = document.getElementById("reviveBtn");
       const playAgainBtnEl = document.getElementById("playAgainBtn");
+      const cancelResetBtnEl = document.getElementById("cancelResetBtn");
+      const confirmResetBtnEl = document.getElementById("confirmResetBtn");
       const themeBtnEl = document.getElementById("themeBtn");
       const soundBtnEl = document.getElementById("soundBtn");
       const resetBtnEl = document.getElementById("resetBtn");
@@ -945,8 +978,11 @@
       /* Game State */
       let state = null;
       let displayScore = 0;
+      let scoreRafId = null;
       let rotateMode = false;
       let drag = null;
+      let reviving = false;
+      const clearingMap = new Map();
 
       function emptyBoard() {
         return Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
@@ -1055,11 +1091,25 @@
         try {
           const raw = localStorage.getItem(KEYS.state);
           if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed.board) && parsed.board.length === SIZE && Array.isArray(parsed.tray)) {
-              state = parsed;
-              state.best = Math.max(savedBest, parsed.best || 0);
-              displayScore = state.score || 0;
+            const p = JSON.parse(raw);
+            const validBoard = Array.isArray(p.board) && p.board.length === SIZE && p.board.every((row) => Array.isArray(row) && row.length === SIZE);
+            const validTray = Array.isArray(p.tray) && p.tray.length === 3;
+            if (validBoard && validTray) {
+              state = {
+                board: p.board,
+                tray: p.tray,
+                stash: p.stash || null,
+                stashLocked: Boolean(p.stashLocked),
+                score: Number.isFinite(p.score) ? p.score : 0,
+                best: Math.max(savedBest, Number.isFinite(p.best) ? p.best : 0),
+                streak: Number.isFinite(p.streak) ? p.streak : 0,
+                surge: Number.isFinite(p.surge) ? p.surge : 0,
+                charges: Number.isFinite(p.charges) ? Math.min(MAX_CHARGES, Math.max(0, p.charges)) : 1,
+                reviveUsed: Boolean(p.reviveUsed),
+                gameOver: Boolean(p.gameOver)
+              };
+              if (state.tray.every((item) => item === null)) spawnTray();
+              displayScore = state.score;
               return;
             }
           }
@@ -1068,7 +1118,16 @@
       }
 
       function startNewGame(notify = true) {
-        const best = parseInt(localStorage.getItem(KEYS.best) || "0", 10) || (state ? state.best : 0);
+        if (scoreRafId) {
+          cancelAnimationFrame(scoreRafId);
+          scoreRafId = null;
+        }
+        endDrag(true);
+        clearingMap.clear();
+        const best = Math.max(
+          parseInt(localStorage.getItem(KEYS.best) || "0", 10) || 0,
+          state && Number.isFinite(state.best) ? state.best : 0
+        );
         state = {
           board: emptyBoard(),
           tray: [null, null, null],
@@ -1084,8 +1143,10 @@
         };
         displayScore = 0;
         rotateMode = false;
+        reviving = false;
         spawnTray();
         modalEl.classList.remove("open");
+        resetModalEl.classList.remove("open");
         saveState();
         renderAll();
         if (notify) window.PlayStoreHooks.onGameStart();
@@ -1152,15 +1213,27 @@
         setTimeout(() => el.remove(), 920);
       }
 
-      function animateScore() {
+      function stepScoreAnim() {
         if (displayScore < state.score) {
           const step = Math.max(1, Math.ceil((state.score - displayScore) / 7));
           displayScore = Math.min(state.score, displayScore + step);
           scoreValEl.textContent = displayScore.toLocaleString();
-          requestAnimationFrame(animateScore);
+          scoreRafId = requestAnimationFrame(stepScoreAnim);
         } else {
           displayScore = state.score;
           scoreValEl.textContent = displayScore.toLocaleString();
+          scoreRafId = null;
+        }
+      }
+
+      function animateScore() {
+        if (displayScore >= state.score) {
+          displayScore = state.score;
+          scoreValEl.textContent = displayScore.toLocaleString();
+          return;
+        }
+        if (!scoreRafId) {
+          scoreRafId = requestAnimationFrame(stepScoreAnim);
         }
       }
 
@@ -1184,8 +1257,11 @@
         for (let r = 0; r < piece.m.length; r++) {
           for (let c = 0; c < piece.m[0].length; c++) {
             if (!piece.m[r][c]) continue;
+            const br = row + r;
+            const bc = col + c;
             const isCore = !!(piece.core && piece.core.r === r && piece.core.c === c);
-            state.board[row + r][col + c] = { color: piece.color, core: isCore };
+            state.board[br][bc] = { color: piece.color, core: isCore };
+            clearingMap.delete(br * SIZE + bc);
             blocksPlaced++;
           }
         }
@@ -1228,6 +1304,7 @@
           fullCols.forEach((c) => { for (let r = 0; r < SIZE; r++) clearSet.add(r * SIZE + c); });
 
           let coresCleared = 0;
+          const animToken = Symbol("clear");
           clearSet.forEach((idx) => {
             const r = Math.floor(idx / SIZE);
             const c = idx % SIZE;
@@ -1236,11 +1313,22 @@
               if (cellData.core) coresCleared++;
               const rect = cellEls[idx].getBoundingClientRect();
               burst(rect.left + rect.width / 2, rect.top + rect.height / 2, cellData.core ? "#fbbf24" : TILE_HEX[cellData.color], cellData.core ? 14 : 7);
-              cellEls[idx].classList.add("clearing");
-              setTimeout(() => cellEls[idx].classList.remove("clearing"), 290);
+              clearingMap.set(idx, { color: cellData.color, core: cellData.core, token: animToken });
             }
             state.board[r][c] = null;
           });
+
+          setTimeout(() => {
+            let changed = false;
+            clearSet.forEach((idx) => {
+              const entry = clearingMap.get(idx);
+              if (entry && entry.token === animToken) {
+                clearingMap.delete(idx);
+                changed = true;
+              }
+            });
+            if (changed) renderBoard();
+          }, 270);
 
           const mult = 1 + (state.streak - 1) * 0.5;
           const linePoints = Math.round(100 * totalLines * totalLines * mult);
@@ -1259,12 +1347,14 @@
           if (state.streak >= 2) {
             showPopup(`FLOW x${state.streak}`, cx, cy + 28, "gold");
           }
-          window.PlayStoreHooks.onLineClear(totalLines, state.streak, state.score + gained);
         } else {
           state.streak = 0;
         }
 
         state.score += gained;
+        if (totalLines > 0) {
+          window.PlayStoreHooks.onLineClear(totalLines, state.streak, state.score);
+        }
         if (state.score > state.best) {
           state.best = state.score;
           window.PlayStoreHooks.onNewHighScore(state.best);
@@ -1274,13 +1364,13 @@
           spawnTray();
         }
 
-        evaluateMoves();
+        evaluateMoves(false);
         saveState();
         renderAll();
       }
 
       /* Smart Game Over & Rescue Check */
-      function evaluateMoves() {
+      function evaluateMoves(isBoot = false) {
         stashBoxEl.classList.remove("rescue-hint");
         rotateBoxEl.classList.remove("rescue-hint");
 
@@ -1289,15 +1379,17 @@
 
         if (activePieces.some((p) => canFitAnywhere(p))) {
           state.gameOver = false;
+          modalEl.classList.remove("open");
           return;
         }
 
-        /* Check if a Rotate Charge can rescue the run */
+        /* Only promise a Rotate rescue if reachable within current charges */
         let canRotateRescue = false;
-        if (state.charges > 0) {
+        const maxSpins = Math.min(3, state.charges);
+        if (maxSpins > 0) {
           for (const p of activePieces) {
             let test = p;
-            for (let k = 0; k < 3; k++) {
+            for (let k = 0; k < maxSpins; k++) {
               test = rotatePiece(test);
               if (canFitAnywhere(test)) {
                 canRotateRescue = true;
@@ -1314,18 +1406,23 @@
 
         if (canRotateRescue || canStashRescue) {
           state.gameOver = false;
+          modalEl.classList.remove("open");
           if (canRotateRescue) rotateBoxEl.classList.add("rescue-hint");
           if (canStashRescue) stashBoxEl.classList.add("rescue-hint");
           return;
         }
 
+        const alreadyOver = state.gameOver;
         state.gameOver = true;
-        Sound.over();
-        window.PlayStoreHooks.onGameOver(state.score, state.best);
         finalScoreEl.textContent = state.score.toLocaleString();
         finalBestEl.textContent = state.best.toLocaleString();
         reviveBtnEl.classList.toggle("hidden", state.reviveUsed);
         modalEl.classList.add("open");
+
+        if (!isBoot && !alreadyOver) {
+          Sound.over();
+          window.PlayStoreHooks.onGameOver(state.score, state.best);
+        }
       }
 
       /* Rendering */
@@ -1357,6 +1454,9 @@
             el.className = "cell" + (qb ? " quad-b" : "");
             if (data) {
               el.className += ` tile c${data.color}` + (data.core ? " core" : "");
+            } else if (clearingMap.has(idx)) {
+              const fade = clearingMap.get(idx);
+              el.className += ` tile c${fade.color}` + (fade.core ? " core" : "") + " clearing";
             }
           }
         }
@@ -1391,7 +1491,7 @@
           slot.classList.toggle("rotate-target", canSpin);
           if (piece) {
             const maxDim = Math.max(piece.m.length, piece.m[0].length);
-            const cellPx = Math.min(20, Math.floor(72 / maxDim));
+            const cellPx = Math.min(20, Math.floor(70 / maxDim));
             slot.appendChild(renderPieceEl(piece, cellPx));
           }
         });
@@ -1400,7 +1500,7 @@
         stashPreviewEl.classList.toggle("rotate-target", rotateMode && isRotatable(state.stash));
         if (state.stash) {
           const maxDim = Math.max(state.stash.m.length, state.stash.m[0].length);
-          const cellPx = Math.min(14, Math.floor(42 / maxDim));
+          const cellPx = Math.min(14, Math.floor(40 / maxDim));
           stashPreviewEl.appendChild(renderPieceEl(state.stash, cellPx));
         }
       }
@@ -1428,13 +1528,13 @@
         state.charges = Math.max(0, state.charges - 1);
         rotateMode = false;
         Sound.rotate();
-        evaluateMoves();
+        evaluateMoves(false);
         saveState();
         renderAll();
       }
 
       rotateBtnEl.addEventListener("click", () => {
-        if (state.gameOver) return;
+        if (state.gameOver || drag) return;
         Sound.unlock();
         if (state.charges <= 0) {
           Sound.invalid();
@@ -1464,12 +1564,12 @@
 
       function isOverStash(x, y) {
         const r = stashBoxEl.getBoundingClientRect();
-        const pad = 12;
+        const pad = 6;
         return x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
       }
 
       function startDrag(e, source, slotIndex, srcEl) {
-        if (state.gameOver) return;
+        if (state.gameOver || drag) return;
         const piece = source === "tray" ? state.tray[slotIndex] : state.stash;
         if (!piece) return;
 
@@ -1520,13 +1620,16 @@
 
       function updateDrag(clientX, clientY) {
         if (!drag) return;
-        const floatX = clientX - drag.width / 2;
-        const floatY = clientY - drag.yOffset - drag.height / 2;
+        const centerX = clientX;
+        const centerY = clientY - drag.yOffset;
+        const floatX = centerX - drag.width / 2;
+        const floatY = centerY - drag.height / 2;
         dragLayer.style.transform = `translate3d(${floatX}px, ${floatY}px, 0)`;
 
         clearPreview();
 
-        const canDropStash = drag.source === "tray" && !state.stashLocked && isOverStash(clientX, clientY);
+        /* Check visual piece center against STASH so bottom-left board drops are never blocked */
+        const canDropStash = drag.source === "tray" && !state.stashLocked && isOverStash(centerX, centerY);
         drag.overStash = canDropStash;
         if (canDropStash) {
           stashBoxEl.classList.add("drop-ready");
@@ -1583,7 +1686,7 @@
           if (state.tray.every((p) => p === null)) {
             spawnTray();
           }
-          evaluateMoves();
+          evaluateMoves(false);
           saveState();
           renderAll();
           return;
@@ -1617,6 +1720,10 @@
         if (drag && e.pointerId === drag.pointerId) endDrag(true);
       });
 
+      window.addEventListener("blur", () => {
+        if (drag) endDrag(true);
+      });
+
       /* Theme, Audio, Restart & Revive */
       function applyTheme(theme) {
         const isLight = theme === "light";
@@ -1639,38 +1746,55 @@
       });
 
       resetBtnEl.addEventListener("click", () => {
-        if (state.score === 0 || confirm("Start a fresh run?")) {
+        if (drag) return;
+        if (state.score === 0) {
           startNewGame(true);
+        } else {
+          resetModalEl.classList.add("open");
         }
+      });
+
+      cancelResetBtnEl.addEventListener("click", () => {
+        resetModalEl.classList.remove("open");
+      });
+
+      confirmResetBtnEl.addEventListener("click", () => {
+        startNewGame(true);
       });
 
       playAgainBtnEl.addEventListener("click", () => startNewGame(true));
 
       reviveBtnEl.addEventListener("click", async () => {
-        if (state.reviveUsed) return;
-        const ok = await window.PlayStoreHooks.requestRewardedRevive();
-        if (!ok) return;
-        state.reviveUsed = true;
-        state.gameOver = false;
-        modalEl.classList.remove("open");
+        if (state.reviveUsed || reviving) return;
+        reviving = true;
+        try {
+          const ok = await window.PlayStoreHooks.requestRewardedRevive();
+          if (!ok) return;
+          state.reviveUsed = true;
+          state.gameOver = false;
+          rotateMode = false;
+          modalEl.classList.remove("open");
 
-        /* Clear center 5x5 matrix for guaranteed space */
-        for (let r = 2; r <= 6; r++) {
-          for (let c = 2; c <= 6; c++) {
-            const idx = r * SIZE + c;
-            if (state.board[r][c]) {
-              const rect = cellEls[idx].getBoundingClientRect();
-              burst(rect.left + rect.width / 2, rect.top + rect.height / 2, TILE_HEX[state.board[r][c].color], 8);
-              state.board[r][c] = null;
+          /* Clear center 5x5 matrix for guaranteed space */
+          for (let r = 2; r <= 6; r++) {
+            for (let c = 2; c <= 6; c++) {
+              const idx = r * SIZE + c;
+              if (state.board[r][c]) {
+                const rect = cellEls[idx].getBoundingClientRect();
+                burst(rect.left + rect.width / 2, rect.top + rect.height / 2, TILE_HEX[state.board[r][c].color], 8);
+                state.board[r][c] = null;
+              }
             }
           }
+          Sound.core();
+          const br = boardEl.getBoundingClientRect();
+          showPopup("PRISM REVIVE!", br.left + br.width / 2, br.top + br.height / 2, "gold");
+          evaluateMoves(false);
+          saveState();
+          renderAll();
+        } finally {
+          reviving = false;
         }
-        Sound.core();
-        const br = boardEl.getBoundingClientRect();
-        showPopup("PRISM REVIVE!", br.left + br.width / 2, br.top + br.height / 2, "gold");
-        evaluateMoves();
-        saveState();
-        renderAll();
       });
 
       /* Boot */
@@ -1680,7 +1804,7 @@
       soundBtnEl.textContent = Sound.muted ? "🔇" : "🔊";
       loadState();
       renderAll();
-      evaluateMoves();
+      evaluateMoves(true);
     })();
   </script>
 
