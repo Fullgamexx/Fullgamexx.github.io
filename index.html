@@ -1238,18 +1238,22 @@
       }
 
       function addSurge(amount) {
+        let bonus = 0;
         state.surge += amount;
         while (state.surge >= 100) {
+          state.surge -= 100;
           if (state.charges < MAX_CHARGES) {
-            state.surge -= 100;
             state.charges++;
             const r = rotateBoxEl.getBoundingClientRect();
             showPopup("+1 ROTATE!", r.left + r.width / 2, r.top, "cyan");
           } else {
-            state.surge = 100;
-            break;
+            bonus += 150;
+            const br = boardEl.getBoundingClientRect();
+            showPopup("SURGE BONUS +150", br.left + br.width / 2, br.top + 36, "gold");
+            Sound.core();
           }
         }
+        return bonus;
       }
 
       function commitPlacement(source, slotIndex, piece, row, col) {
@@ -1335,7 +1339,7 @@
           const corePoints = coresCleared * 50;
           gained += linePoints + corePoints;
 
-          addSurge(totalLines * 28 + coresCleared * 35);
+          gained += addSurge(totalLines * 28 + coresCleared * 35);
           Sound.clear(totalLines, state.streak);
           if (coresCleared > 0) {
             Sound.core();
@@ -1526,6 +1530,16 @@
         if (source === "tray") state.tray[idx] = rotated;
         else state.stash = rotated;
         state.charges = Math.max(0, state.charges - 1);
+        if (state.surge >= 100) {
+          const bonus = addSurge(0);
+          if (bonus > 0) {
+            state.score += bonus;
+            if (state.score > state.best) {
+              state.best = state.score;
+              window.PlayStoreHooks.onNewHighScore(state.best);
+            }
+          }
+        }
         rotateMode = false;
         Sound.rotate();
         evaluateMoves(false);
