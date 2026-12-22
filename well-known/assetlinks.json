@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.fullgamexx.twa",
+        "sha256_cert_fingerprints": ["C3:84:B4:63:54:C6:E9:E6:95:BD:04:B5:77:9C:38:E0:29:16:57:5C:8C:AE:8A:11:CF:53:82:43:26:BF:7C:7F"]
+      }
+    }]
