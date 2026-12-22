@@ -6,10 +6,12 @@
   <title>PRISM GRID</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0b0f1a" id="metaThemeColor" />
+  <meta name="color-scheme" content="dark" id="metaColorScheme" />
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
     :root {
+      color-scheme: dark;
       --bg: #0b0f1a;
       --bg-glow-1: rgba(56, 189, 248, 0.16);
       --bg-glow-2: rgba(168, 85, 247, 0.14);
@@ -31,6 +33,7 @@
     }
 
     [data-theme="light"] {
+      color-scheme: only light;
       --bg: #eaf0fa;
       --bg-glow-1: rgba(56, 189, 248, 0.2);
       --bg-glow-2: rgba(168, 85, 247, 0.14);
@@ -962,6 +965,7 @@
       const soundBtnEl = document.getElementById("soundBtn");
       const resetBtnEl = document.getElementById("resetBtn");
       const metaThemeColor = document.getElementById("metaThemeColor");
+      const metaColorScheme = document.getElementById("metaColorScheme");
 
       /* Build 9x9 Grid DOM */
       const cellEls = [];
@@ -1744,6 +1748,7 @@
         document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
         themeBtnEl.textContent = isLight ? "☾" : "☀";
         metaThemeColor.setAttribute("content", isLight ? "#eaf0fa" : "#0b0f1a");
+        metaColorScheme.setAttribute("content", isLight ? "only light" : "dark");
         localStorage.setItem(KEYS.theme, isLight ? "light" : "dark");
       }
 
