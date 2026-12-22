@@ -64,5 +64,21 @@
         }
       ]
     }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshot-1.jpg",
+      "sizes": "1080x1829",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Line-clear preview with Prism Core and Stash active"
+    },
+    {
+      "src": "./screenshot-2.jpg",
+      "sizes": "1080x1840",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "PRISM GRID 9x9 crystal board with Stash and Rotate"
+    }
   ]
 }
