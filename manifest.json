@@ -3,13 +3,17 @@
   "name": "PRISM GRID",
   "short_name": "Prism Grid",
   "description": "A crystalline 9x9 block puzzle game with Stash swaps, Rotate charges, and Flow Streak combos.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#0b0f1a",
   "theme_color": "#0b0f1a",
   "categories": ["games", "puzzle"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./icon-192.png",
@@ -28,6 +32,34 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Play PRISM GRID",
+      "short_name": "Play",
+      "description": "Jump straight into the 9x9 crystal board",
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Privacy Policy",
+      "short_name": "Privacy",
+      "description": "View the PRISM GRID privacy policy",
+      "url": "./privacy-policy.html",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
